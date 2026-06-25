@@ -1,4 +1,4 @@
-FROM node:20-alpine as development
+FROM node:24-alpine as development
 
 WORKDIR /app
 
@@ -13,7 +13,7 @@ FROM development as build
 WORKDIR /app
 RUN npm run build
 
-FROM node:20-alpine as production
+FROM node:24-alpine as production
 
 WORKDIR /app
 

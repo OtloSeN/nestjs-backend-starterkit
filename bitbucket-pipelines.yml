@@ -23,15 +23,15 @@ definitions:
                 - docker run -d --rm -p 3306:3306 -e MYSQL_DATABASE=starterkit_test -e MYSQL_RANDOM_ROOT_PASSWORD=yes -e MYSQL_USER=starterkit_user -e MYSQL_PASSWORD=password mysql:8 mysqld --sql_mode="NO_ENGINE_SUBSTITUTION"
                 - ./bin/wait-for.sh localhost 3306
                 - npm run test
-              services: 
-                - docker 
+              services:
+                - docker
 
 pipelines:
   branches:
     dev:
-      - step: 
+      - step:
           <<: *PreparationStep
-      - parallel: 
+      - parallel:
           <<: *TestSteps
       - step:
           name: Build and push Docker image
@@ -49,9 +49,9 @@ pipelines:
                 SERVICE_NAME: 'backend'
                 FORCE_NEW_DEPLOYMENT: 'true'
     main:
-      - step: 
+      - step:
           <<: *PreparationStep
-      - parallel: 
+      - parallel:
           <<: *TestSteps
       - step:
           name: Build and push Docker image

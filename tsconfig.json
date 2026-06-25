@@ -6,7 +6,7 @@
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
     "allowSyntheticDefaultImports": true,
-    "target": "ES2021",
+    "target": "ES2023",
     "sourceMap": true,
     "outDir": "./dist",
     "baseUrl": "./",
@@ -17,11 +17,13 @@
     "strictBindCallApply": false,
     "forceConsistentCasingInFileNames": false,
     "noFallthroughCasesInSwitch": false,
+    "ignoreDeprecations": "6.0",
     "paths": {
-      "@common/*" : [ "./src/common/*" ],
-      "@domainModels/*" : [ "./src/domain/models/*" ]
+      "@common/*": ["./src/common/*"],
+      "@domainModels/*": ["./src/domain/models/*"]
     },
     "esModuleInterop": true,
-    "moduleResolution": "Node"
+    "moduleResolution": "Node",
+    "types": ["node", "jest"]
   }
 }
