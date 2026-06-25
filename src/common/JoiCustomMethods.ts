@@ -1,17 +1,17 @@
 import { DateTime } from 'luxon';
 
 export const nullable = (value) => {
-    if ([ null, 'null' ].includes(value)) return null;
+  if ([null, 'null'].includes(value)) return null;
 
-    return value;
+  return value;
 };
 
 export const timeFormat = (value, helpers) => {
-    const time = DateTime.fromFormat(value, 'HH:mm:ss');
+  const time = DateTime.fromFormat(value, 'HH:mm:ss');
 
-    if (!time.isValid) {
-        return helpers.error('date.timeFormat');
-    }
+  if (!time.isValid) {
+    return helpers.error('date.timeFormat');
+  }
 
-    return value;
+  return value;
 };

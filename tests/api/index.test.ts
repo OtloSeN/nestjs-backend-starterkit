@@ -1,51 +1,48 @@
-import dataSource                   from 'src/domain/dataSource';
 import { TransactionalTestContext } from 'typeorm-transactional-tests';
-import TestProvider                 from '../TestProvider';
-import mainApiTests                 from './main';
-import adminApiTests                from './admin';
+import dataSource from 'src/domain/dataSource';
+import TestProvider from '../TestProvider';
+import mainApiTests from './main';
+import adminApiTests from './admin';
 
 let transactionalContext: TransactionalTestContext;
 
 beforeAll(async () => {
-    await dataSource.initialize();
+  await dataSource.initialize();
 
-    global.provider = await TestProvider.init();
+  global.provider = await TestProvider.init();
 });
 
 afterAll(async () => {
-    await dataSource.destroy();
+  await dataSource.destroy();
 });
 
 beforeEach(async () => {
-    transactionalContext = new TransactionalTestContext(dataSource);
-    await transactionalContext.start();
+  transactionalContext = new TransactionalTestContext(dataSource);
+  await transactionalContext.start();
 });
 
 afterEach(async () => {
-    await transactionalContext.finish();
+  await transactionalContext.finish();
 });
 
-let tests = [
-    ...mainApiTests,
-    ...adminApiTests
-] as ICustomTest[];
+let tests = [...mainApiTests, ...adminApiTests] as ICustomTest[];
 
-const testsToRun = tests.filter(test => test.only);
+const testsToRun = tests.filter((test) => test.only);
 
 if (testsToRun.length) {
-    tests = testsToRun;
+  tests = testsToRun;
 }
 
 tests.forEach(async ({ title, test: testCallback }) => {
-    try {
-        test(title, testCallback);
-    } catch (error) {
-        await transactionalContext.finish();
-    }
+  try {
+    test(title, testCallback);
+  } catch {
+    await transactionalContext.finish();
+  }
 });
 
 interface ICustomTest {
-    only? : boolean;
-    title : string;
-    test  : () => Promise<void>
+  only?: boolean;
+  title: string;
+  test: () => Promise<void>;
 }

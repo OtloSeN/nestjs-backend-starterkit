@@ -1,17 +1,9 @@
-import create      from './create';
-import show        from './show';
-import list        from './list';
-import update      from './update';
+import create from './create';
+import show from './show';
+import list from './list';
+import update from './update';
 import deleteAdmin from './delete';
-import showMe      from './showMe';
-import updateMe    from './updateMe';
+import showMe from './showMe';
+import updateMe from './updateMe';
 
-export default [
-    ...create,
-    ...show,
-    ...list,
-    ...update,
-    ...deleteAdmin,
-    ...showMe,
-    ...updateMe
-];
+export default [...create, ...show, ...list, ...update, ...deleteAdmin, ...showMe, ...updateMe];

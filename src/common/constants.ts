@@ -6,7 +6,7 @@ export const TEMP_DIR = 'tempFiles';
 
 export const MAX_IMG_SIZE = 10_000_000; // in bytes
 
-export const ALLOWED_IMG_MIMETYPES = [ 'image/jpeg', 'image/png' ]; // in bytes
+export const ALLOWED_IMG_MIMETYPES = ['image/jpeg', 'image/png']; // in bytes
 
 export const DEFAULT_LIMIT = 20;
 

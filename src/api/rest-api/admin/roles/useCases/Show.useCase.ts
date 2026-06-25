@@ -1,33 +1,29 @@
-import { Injectable }               from '@nestjs/common';
-import BaseUseCase                  from '@common/BaseUseCase';
-import Joi                          from 'joi';
-import { ApiProperty }              from '@nestjs/swagger';
-import { dumpRole }                 from '@common/dumps';
-import Role                         from '@domainModels/Role';
+import { Injectable } from '@nestjs/common';
+import Joi from 'joi';
+import { ApiProperty } from '@nestjs/swagger';
+import BaseUseCase from '@common/BaseUseCase';
+import { dumpRole } from '@common/dumps';
+import Role from '@domainModels/Role';
 import { AdminSessionDto, RoleDto } from '@common/dto';
 
 export class AdminRoleShowParams {
-    @ApiProperty()
-    id : number;
+  @ApiProperty()
+  id: number;
 }
 
 export class AdminRoleShowReturn extends RoleDto {}
 
 @Injectable()
-export default class AdminRoleShow extends BaseUseCase<
-    AdminRoleShowParams,
-    AdminSessionDto,
-    AdminRoleShowReturn
-> {
-    protected validationSchema = Joi.object<AdminRoleShowParams>({
-        id : Joi.number().integer().positive().max(Role.MAX_SQL_INTEGER).required()
+export default class AdminRoleShow extends BaseUseCase<AdminRoleShowParams, AdminSessionDto, AdminRoleShowReturn> {
+  protected validationSchema = Joi.object<AdminRoleShowParams>({
+    id: Joi.number().integer().positive().max(Role.MAX_SQL_INTEGER).required()
+  });
+
+  protected async execute({ id }: AdminRoleShowParams) {
+    const role = await Role.findOneOrThrow({
+      where: { id }
     });
 
-    protected async execute({ id }: AdminRoleShowParams) {
-        const role = await Role.findOneOrThrow({
-            where : { id }
-        });
-
-        return dumpRole(role);
-    }
+    return dumpRole(role);
+  }
 }

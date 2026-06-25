@@ -1,8 +1,8 @@
 export interface ITemplateInterface {
-    body    : HandlebarsTemplateDelegate;
-    subject : HandlebarsTemplateDelegate;
+  body: HandlebarsTemplateDelegate;
+  subject: HandlebarsTemplateDelegate;
 }
 
 export interface ITemplateFactoryDefaultData {
-    uiUrl : string
+  uiUrl: string;
 }
