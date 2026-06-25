@@ -1,21 +1,21 @@
-import supertest      from 'supertest';
+import supertest from 'supertest';
 import { HttpStatus } from '@nestjs/common';
-import TestFactory    from 'tests/TestFactory';
+import TestFactory from 'tests/TestFactory';
 
 export default [
-    {
-        title : 'Admin: Show user',
-        async test() {
-            const token = await TestFactory.createAdminToken();
+  {
+    title: 'Admin: Show user',
+    async test() {
+      const token = await TestFactory.createAdminToken();
 
-            const user = await TestFactory.createUser();
+      const user = await TestFactory.createUser();
 
-            const { body } = await supertest(global.provider.HttpServer)
-                .get(`/admin-api/v1/users/${user.id}`)
-                .set('Authorization', `Bearer ${token}`)
-                .expect(HttpStatus.OK);
+      const { body } = await supertest(global.provider.HttpServer)
+        .get(`/admin-api/v1/users/${user.id}`)
+        .set('Authorization', `Bearer ${token}`)
+        .expect(HttpStatus.OK);
 
-            expect(body.id).toEqual(user.id);
-        }
+      expect(body.id).toEqual(user.id);
     }
+  }
 ];

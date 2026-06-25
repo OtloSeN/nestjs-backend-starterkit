@@ -20,3 +20,6 @@ docker/volumes/
 tempFiles/
 
 .env
+
+# Husky auto-generated shim folder
+.husky/_
