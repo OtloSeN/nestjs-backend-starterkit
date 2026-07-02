@@ -18,13 +18,13 @@ export default class Role extends BaseEntity {
     @Column({ type: 'varchar', nullable: false })
     name : string;
 
-    @Column({ type: 'json', nullable: false })
+    @Column({ type: 'jsonb', nullable: false })
     permissions : RolePermissions[];
 
-    @CreateDateColumn({ type: 'datetime', nullable: false })
+    @CreateDateColumn({ type: 'timestamp', nullable: false })
     createdAt : Date;
 
-    @UpdateDateColumn({ type: 'datetime', nullable: false })
+    @UpdateDateColumn({ type: 'timestamp', nullable: false })
     updatedAt : Date;
 
     @OneToMany(() => Admin, admin => admin.role)

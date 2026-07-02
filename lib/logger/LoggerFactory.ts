@@ -74,7 +74,9 @@ export default class LoggerFactory {
     }
 
     private static get aslFormat() {
-        return winston.format((info, asl: TAsyncLocalStorage) => {
+        return winston.format((info, opts) => {
+            const asl = opts as unknown as TAsyncLocalStorage;
+
             if (!asl) return info;
 
             const aslStore = asl.getStore() || {};

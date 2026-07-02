@@ -44,10 +44,10 @@ export default class User extends BaseEntity {
     @Column({ type: 'varchar', nullable: false })
     salt : string;
 
-    @CreateDateColumn({ type: 'datetime', nullable: false })
+    @CreateDateColumn({ type: 'timestamp', nullable: false })
     createdAt : Date;
 
-    @UpdateDateColumn({ type: 'datetime', nullable: false })
+    @UpdateDateColumn({ type: 'timestamp', nullable: false })
     updatedAt : Date;
 
     @OneToMany(() => SystemAction, systemAction => systemAction.user)

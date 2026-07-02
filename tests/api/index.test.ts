@@ -39,7 +39,7 @@ if (testsToRun.length) {
 tests.forEach(async ({ title, test: testCallback }) => {
     try {
         test(title, testCallback);
-    } catch (error) {
+    } catch {
         await transactionalContext.finish();
     }
 });

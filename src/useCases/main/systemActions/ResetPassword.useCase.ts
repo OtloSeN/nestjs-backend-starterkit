@@ -19,7 +19,7 @@ export default class MainSystemActionPasswordReset extends BaseUseCase<
     void
 > {
     constructor(
-        private readonly emailSender: EmailSender,
+        private readonly emailSender: EmailSender
     ) {
         super();
     }

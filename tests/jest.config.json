@@ -17,7 +17,8 @@
         "^tests/(.*)$": "<rootDir>/tests/$1",
         "^configs/(.*)$": "<rootDir>/configs/$1",
         "^@common/(.*)$": "<rootDir>/src/common/$1",
-        "^@domainModels/(.*)$": "<rootDir>/src/domain/models/$1"
+        "^@domainModels/(.*)$": "<rootDir>/src/domain/models/$1",
+        "^@useCases/(.*)$": "<rootDir>/src/useCases/$1"
     },
     "collectCoverageFrom": [
         "src/**/*.ts"

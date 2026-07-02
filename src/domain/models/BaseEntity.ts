@@ -51,7 +51,7 @@ export default abstract class BaseEntity extends TypeormBaseEntity {
         try {
             return await super.save(saveOptions);
         } catch (error) {
-            if (error instanceof QueryFailedError && error.driverError.code === 'ER_DUP_ENTRY') {
+            if (error instanceof QueryFailedError && error.driverError.code === '23505') {
                 throw new NotUniqueException({
                     code : `${this.constructor.name.toUpperCase()}_NOT_UNIQUE`
                 });

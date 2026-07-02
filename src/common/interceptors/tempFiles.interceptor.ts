@@ -35,7 +35,7 @@ export default class TempFilesInterceptor implements NestInterceptor {
 
                 return fs.unlink(file.path);
             } catch (error) {
-                this.logger.error(error);
+                this.logger.error(error as Error);
             }
         }));
     }

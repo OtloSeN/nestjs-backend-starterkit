@@ -1,7 +1,7 @@
 import { Body, Controller, Post }                                              from '@nestjs/common';
 import { ApiCreatedResponse, ApiTags }                                         from '@nestjs/swagger';
 import IsPublic                                                                from '@common/decorators/isPublic.decorator';
-import MainSessionCreate, { MainSessionCreateParams, MainSessionCreateReturn } from './useCases/Create.useCase';
+import MainSessionCreate, { MainSessionCreateParams, MainSessionCreateReturn } from '@useCases/main/sessions/Create.useCase';
 
 @ApiTags('Sessions')
 @Controller('/sessions')

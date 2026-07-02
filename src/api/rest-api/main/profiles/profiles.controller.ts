@@ -6,13 +6,13 @@ import mergeBodyWithFiles                                                       
 import AllowedUserStatuses                                                                       from '@common/decorators/allowedStatuses.decorator';
 import { UserStatuses }                                                                          from '@domainModels/User';
 import { UserSessionDto }                                                                        from '@common/dto';
-import MainSessionGuard                                                                          from '../sessions/sessions.guard';
+import MainProfileCreate, { MainProfileCreateParams, MainProfileCreateReturn }                   from '@useCases/main/profiles/Create.useCase';
+import MainProfileShow, { MainProfileShowReturn }                                                from '@useCases/main/profiles/Show.useCase';
+import MainProfileUpdate, { MainProfileUpdateParams, MainProfileUpdateReturn }                   from '@useCases/main/profiles/Update.useCase';
+import MainProfileDelete                                                                         from '@useCases/main/profiles/Delete.useCase';
+import MainProfileResetPassword, { MainProfileResetPasswordParams }                              from '@useCases/main/profiles/ResetPassword.useCase';
 import MainSessionContext                                                                        from '../sessions/sessionContext.decorator';
-import MainProfileCreate, { MainProfileCreateParams, MainProfileCreateReturn }                   from './useCases/Create.useCase';
-import MainProfileShow, { MainProfileShowReturn }                                                from './useCases/Show.useCase';
-import MainProfileUpdate, { MainProfileUpdateParams, MainProfileUpdateReturn }                   from './useCases/Update.useCase';
-import MainProfileDelete                                                                         from './useCases/Delete.useCase';
-import MainProfileResetPassword, { MainProfileResetPasswordParams }                              from './useCases/ResetPassword.useCase';
+import MainSessionGuard                                                                          from '../sessions/sessions.guard';
 
 @ApiTags('Profiles')
 @Controller('/profiles')
@@ -24,7 +24,7 @@ export default class MainProfileController {
         private readonly mainProfileShow: MainProfileShow,
         private readonly mainProfileUpdate: MainProfileUpdate,
         private readonly mainProfileDelete: MainProfileDelete,
-        private readonly mainProfileResetPassword: MainProfileResetPassword,
+        private readonly mainProfileResetPassword: MainProfileResetPassword
     ) {}
 
     @Post('/')
@@ -33,7 +33,7 @@ export default class MainProfileController {
     @UseInterceptors(AnyFilesInterceptor())
     @IsPublic()
     createProfile(
-    @Body() body: MainProfileCreateParams,
+        @Body() body: MainProfileCreateParams,
         @UploadedFiles() files: Express.Multer.File[]
     ) {
         return this.mainProfileCreate.run({
@@ -56,7 +56,7 @@ export default class MainProfileController {
     @ApiOkResponse({ type: MainProfileUpdateReturn })
     @UseInterceptors(AnyFilesInterceptor())
     updateProfile(
-    @Body() body: MainProfileUpdateParams,
+        @Body() body: MainProfileUpdateParams,
         @UploadedFiles() files: Express.Multer.File[],
         @MainSessionContext() sessionContext: UserSessionDto
     ) {

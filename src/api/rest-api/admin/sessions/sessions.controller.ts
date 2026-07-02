@@ -1,6 +1,6 @@
 import { Body, Controller, Post }                                                 from '@nestjs/common';
 import { ApiCreatedResponse, ApiTags }                                            from '@nestjs/swagger';
-import AdminSessionCreate, { AdminSessionCreateParams, AdminSessionCreateReturn } from './useCases/Create.useCase';
+import AdminSessionCreate, { AdminSessionCreateParams, AdminSessionCreateReturn } from '@useCases/admin/sessions/Create.useCase';
 
 @ApiTags('Sessions')
 @Controller('/sessions')

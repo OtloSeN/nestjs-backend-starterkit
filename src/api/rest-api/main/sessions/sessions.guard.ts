@@ -10,7 +10,7 @@ import AllowedUserStatuses           from '@common/decorators/allowedStatuses.de
 import IsPublic                      from '@common/decorators/isPublic.decorator';
 import { UserStatuses }              from '@domainModels/User';
 import { ForbiddenRequestException } from '@common/exceptions';
-import SessionCheckUseCase           from './useCases/Check.useCase';
+import SessionCheckUseCase           from '@useCases/main/sessions/Check.useCase';
 
 @Injectable()
 export default class MainSessionGuard implements CanActivate {

@@ -1,8 +1,8 @@
 import { Module }            from '@nestjs/common';
+import MainSessionCreate     from '@useCases/main/sessions/Create.useCase';
+import MainSessionCheck      from '@useCases/main/sessions/Check.useCase';
 import MainSessionController from './sessions.controller';
 import MainSessionGuard      from './sessions.guard';
-import MainSessionCreate     from './useCases/Create.useCase';
-import MainSessionCheck      from './useCases/Check.useCase';
 
 @Module({
     controllers : [ MainSessionController ],

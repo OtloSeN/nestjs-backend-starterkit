@@ -1,9 +1,9 @@
 /* eslint-disable more/no-then */
+import 'dotenv/config';
 import 'reflect-metadata';
 import { program }             from 'commander';
 import { BadRequestException } from '@common/exceptions/BadRequestException';
-import WorkerProvider          from 'src/WorkerProvider';
-import appConfig               from 'configs/appConfig';
+import SecretsProvider         from 'lib/secrets/SecretsProvider';
 import CreateAdmin             from 'src/workers/createAdmin';
 import SeedRoles               from 'src/workers/seedRoles';
 
@@ -15,6 +15,12 @@ const WORKERS = {
 program.argument('<serviceName>', 'Service to run');
 
 program.action(async (serviceName: string) => {
+    // Secrets must be loaded before appConfig (and everything importing it) is evaluated
+    await SecretsProvider.load();
+
+    const { default: appConfig } = await import('configs/appConfig');
+    const { default: WorkerProvider } = await import('src/WorkerProvider');
+
     const workerProvider = new WorkerProvider(appConfig);
 
     await workerProvider.initApp();

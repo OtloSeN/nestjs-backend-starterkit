@@ -10,7 +10,7 @@ import IsPublic                      from '@common/decorators/isPublic.decorator
 import RequiredAdminPermissions      from '@common/decorators/requiredPermission.decorator';
 import { RolePermissions }           from '@domainModels/Role';
 import { ForbiddenRequestException } from '@common/exceptions';
-import AdminSessionCheck             from './useCases/Check.useCase';
+import AdminSessionCheck             from '@useCases/admin/sessions/Check.useCase';
 
 @Injectable()
 export default class AdminSessionGuard implements CanActivate {

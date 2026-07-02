@@ -2,10 +2,10 @@ import { Body, Controller, Get, Param, Patch, Query, UseGuards }       from '@ne
 import { ApiOkResponse, ApiTags }                                      from '@nestjs/swagger';
 import RequiredAdminPermissions                                        from '@common/decorators/requiredPermission.decorator';
 import { RolePermissions }                                             from '@domainModels/Role';
+import AdminUserList, { AdminUserListParams, AdminUserListReturn }     from '@useCases/admin/users/List.useCase';
+import AdminUserShow, { AdminUserShowReturn }                          from '@useCases/admin/users/Show.useCase';
+import AdminUserUpdate, { AdminUserUpdateBody, AdminUserUpdateReturn } from '@useCases/admin/users/Update.useCase';
 import AdminSessionGuard                                               from '../sessions/sessions.guard';
-import AdminUserList, { AdminUserListParams, AdminUserListReturn }     from './useCases/List.useCase';
-import AdminUserShow, { AdminUserShowReturn }                          from './useCases/Show.useCase';
-import AdminUserUpdate, { AdminUserUpdateBody, AdminUserUpdateReturn } from './useCases/Update.useCase';
 
 @ApiTags('Users')
 @Controller('/users')

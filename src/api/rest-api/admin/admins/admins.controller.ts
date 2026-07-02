@@ -3,15 +3,15 @@ import { ApiCreatedResponse, ApiOkResponse, ApiTags }                           
 import RequiredAdminPermissions                                                   from '@common/decorators/requiredPermission.decorator';
 import { RolePermissions }                                                        from '@domainModels/Role';
 import { AdminSessionDto }                                                        from '@common/dto';
-import AdminSessionGuard                                                          from '../sessions/sessions.guard';
+import AdminAdminCreate, { AdminAdminCreateParams, AdminAdminCreateReturn }       from '@useCases/admin/admins/Create.useCase';
+import AdminAdminList, { AdminAdminListParams, AdminAdminListReturn }             from '@useCases/admin/admins/List.useCase';
+import AdminAdminShowMe, { AdminAdminShowMeReturn }                               from '@useCases/admin/admins/ShowMe.useCase';
+import AdminAdminShow, { AdminAdminShowReturn }                                   from '@useCases/admin/admins/Show.useCase';
+import AdminAdminUpdateMe, { AdminAdminUpdateMeParams, AdminAdminUpdateMeReturn } from '@useCases/admin/admins/UpdateMe.useCase';
+import AdminAdminUpdate, { AdminAdminUpdateBody, AdminAdminUpdateReturn }         from '@useCases/admin/admins/Update.useCase';
+import AdminAdminDelete, { AdminAdminDeleteReturn }                               from '@useCases/admin/admins/Delete.useCase';
 import AdminSessionContext                                                        from '../sessions/sessionContext.decorator';
-import AdminAdminCreate, { AdminAdminCreateParams, AdminAdminCreateReturn }       from './useCases/Create.useCase';
-import AdminAdminList, { AdminAdminListParams, AdminAdminListReturn }             from './useCases/List.useCase';
-import AdminAdminShowMe, { AdminAdminShowMeReturn }                               from './useCases/ShowMe.useCase';
-import AdminAdminShow, { AdminAdminShowReturn }                                   from './useCases/Show.useCase';
-import AdminAdminUpdateMe, { AdminAdminUpdateMeParams, AdminAdminUpdateMeReturn } from './useCases/UpdateMe.useCase';
-import AdminAdminUpdate, { AdminAdminUpdateBody, AdminAdminUpdateReturn }         from './useCases/Update.useCase';
-import AdminAdminDelete, { AdminAdminDeleteReturn }                               from './useCases/Delete.useCase';
+import AdminSessionGuard                                                          from '../sessions/sessions.guard';
 
 @ApiTags('Admins')
 @Controller('/admins')
@@ -24,7 +24,7 @@ export default class AdminAdminController {
         private readonly adminAdminShow: AdminAdminShow,
         private readonly adminAdminUpdateMe: AdminAdminUpdateMe,
         private readonly adminAdminUpdate: AdminAdminUpdate,
-        private readonly adminAdminDelete: AdminAdminDelete,
+        private readonly adminAdminDelete: AdminAdminDelete
     ) {}
 
     @Post('/')

@@ -1,8 +1,13 @@
 import 'dotenv/config';
-import Joi        from 'joi';
-import IAppConfig from './interfaces/IAppConfig';
+import Joi             from 'joi';
+import SecretsProvider from 'lib/secrets/SecretsProvider';
+import IAppConfig      from './interfaces/IAppConfig';
 
 export const CONFIG_PROVIDER_KEY = 'CONFIG_PROVIDER';
+
+// Sensitive values come from the secrets source (AWS Secrets Manager in production, process.env locally).
+// SecretsProvider.load() must be awaited before this module is imported when SECRETS_CLIENT=AWS.
+const secrets = SecretsProvider.secrets;
 
 const validationSchema = Joi.object<IAppConfig>({
     hostUrl  : Joi.string().uri().required(),
@@ -73,7 +78,7 @@ const { value: config, error } = validationSchema.validate({
         }
         : {
             username : process.env.DB_USERNAME,
-            password : process.env.DB_PASSWORD,
+            password : secrets.DB_PASSWORD,
             database : process.env.DB_DATABASE,
             dialect  : process.env.DB_DIALECT,
             host     : process.env.DB_HOST,
@@ -90,7 +95,7 @@ const { value: config, error } = validationSchema.validate({
         ]
     },
     session : {
-        secret : process.env.SECRET,
+        secret : secrets.SECRET,
         maxAge : process.env.SESSION_AGE
     },
     email : {
@@ -100,15 +105,15 @@ const { value: config, error } = validationSchema.validate({
             port   : process.env.MAIL_PORT,
             secure : process.env.MAIL_SECURE,
             auth   : {
-                user : process.env.MAIL_AUTH_USER,
-                pass : process.env.MAIL_AUTH_PASS
+                user : secrets.MAIL_AUTH_USER,
+                pass : secrets.MAIL_AUTH_PASS
             }
         },
         from : process.env.MAIL_FROM
     },
     aws : {
-        accessKeyId     : process.env.AWS_ACCESS_KEY_ID,
-        secretAccessKey : process.env.AWS_SECRET_ACCESS_KEY,
+        accessKeyId     : secrets.AWS_ACCESS_KEY_ID,
+        secretAccessKey : secrets.AWS_SECRET_ACCESS_KEY,
         region          : process.env.AWS_REGION,
         s3              : {
             host               : process.env.AWS_S3_HOST,

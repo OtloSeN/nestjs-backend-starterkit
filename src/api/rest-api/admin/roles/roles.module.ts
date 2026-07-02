@@ -1,12 +1,12 @@
 import { Module }              from '@nestjs/common';
+import AdminRoleCreate         from '@useCases/admin/roles/Create.useCase';
+import AdminRoleList           from '@useCases/admin/roles/List.useCase';
+import AdminRoleShow           from '@useCases/admin/roles/Show.useCase';
+import AdminRoleUpdate         from '@useCases/admin/roles/Update.useCase';
+import AdminRoleDelete         from '@useCases/admin/roles/Delete.useCase';
+import AdminRolePermissionList from '@useCases/admin/roles/ListPermissions';
 import AdminSessionModule      from '../sessions/sessions.module';
 import AdminRoleController     from './roles.controller';
-import AdminRoleCreate         from './useCases/Create.useCase';
-import AdminRoleList           from './useCases/List.useCase';
-import AdminRoleShow           from './useCases/Show.useCase';
-import AdminRoleUpdate         from './useCases/Update.useCase';
-import AdminRoleDelete         from './useCases/Delete.useCase';
-import AdminRolePermissionList from './useCases/ListPermissions';
 
 @Module({
     imports : [

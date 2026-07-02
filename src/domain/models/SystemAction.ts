@@ -20,13 +20,13 @@ export default class SystemAction extends BaseEntity {
     @Column({ type: 'enum', enum: SystemActionTypes, nullable: false })
     type : SystemActionTypes;
 
-    @Column({ type: 'json', nullable: true })
+    @Column({ type: 'jsonb', nullable: true })
     payload : object | null;
 
-    @Column({ type: 'datetime', nullable: false })
+    @Column({ type: 'timestamp', nullable: false })
     expiresAt : Date;
 
-    @CreateDateColumn({ type: 'datetime', nullable: false })
+    @CreateDateColumn({ type: 'timestamp', nullable: false })
     createdAt : Date;
 
     @ManyToOne(() => User, user => user.systemActions)

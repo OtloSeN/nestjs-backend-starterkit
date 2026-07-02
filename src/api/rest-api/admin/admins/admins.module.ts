@@ -1,13 +1,13 @@
 import { Module }           from '@nestjs/common';
+import AdminAdminCreate     from '@useCases/admin/admins/Create.useCase';
+import AdminAdminList       from '@useCases/admin/admins/List.useCase';
+import AdminAdminShowMe     from '@useCases/admin/admins/ShowMe.useCase';
+import AdminAdminShow       from '@useCases/admin/admins/Show.useCase';
+import AdminAdminUpdateMe   from '@useCases/admin/admins/UpdateMe.useCase';
+import AdminAdminUpdate     from '@useCases/admin/admins/Update.useCase';
+import AdminAdminDelete     from '@useCases/admin/admins/Delete.useCase';
 import AdminSessionModule   from '../sessions/sessions.module';
 import AdminAdminController from './admins.controller';
-import AdminAdminCreate     from './useCases/Create.useCase';
-import AdminAdminList       from './useCases/List.useCase';
-import AdminAdminShowMe     from './useCases/ShowMe.useCase';
-import AdminAdminShow       from './useCases/Show.useCase';
-import AdminAdminUpdateMe   from './useCases/UpdateMe.useCase';
-import AdminAdminUpdate     from './useCases/Update.useCase';
-import AdminAdminDelete     from './useCases/Delete.useCase';
 
 @Module({
     imports : [
